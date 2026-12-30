@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PatchLuma — TV test patterns for Apple TV</title>
+<meta name="description" content="Check shadow detail, measure grayscale and inspect HDR playback through Apple TV. Control test patterns with a browser on your local network.">
+<meta name="theme-color" content="#090e16">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" width="48" height="39" alt="">PatchLuma</a>
+<nav><a href="#patterns">Patterns</a><a href="#remote">Remote</a><a href="#support">Support</a><a href="#privacy">Privacy</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="eyebrow"><i></i> Apple TV · Development preview</p>
+<h1>See what <br>your TV<br><em>plays back.</em></h1>
+<p class="lead">Check shadow detail, watch a grayscale ramp and measure white through the same Apple TV you use for movie night.</p>
+<a class="cta" href="#patterns">Explore the patterns <span>↓</span></a>
+</div>
+<figure><div class="screen"><div id="patch"></div></div>
+<figcaption><div><span>Preview</span><output id="level" for="gray">75% gray</output></div>
+<input id="gray" type="range" aria-label="Illustrative gray level" min="5" max="100" value="75" step="5">
+<small>Illustration only. Use the tvOS player for measurements.</small></figcaption></figure>
+</section>
+<section id="patterns">
+<p class="eyebrow">01 &nbsp; / &nbsp; Pattern library</p>
+<h2>One input. Four formats.</h2>
+<p class="lead">Ten videos live on Apple TV. Pick a steady field for a meter reading or a timed sequence to see how the display responds from dark to bright.</p>
+<div class="library">
+<article><b>SDR</b><p>Look for flashing bars near video black and white, then measure a 100% white window and ten grayscale steps.</p><small>Rec. 709 &nbsp; / &nbsp; 4 videos</small></article>
+<article><b>HDR10</b><p>Hold a 203-nit reference signal or follow nine PQ steps up to 1,000 nits. Compare the signal with your meter reading.</p><small>PQ · BT.2020 &nbsp; / &nbsp; 2 videos</small></article>
+<article><b>HLG</b><p>Start at 75% signal and check how the television renders a sequence of seven levels in its HLG mode.</p><small>BT.2100 &nbsp; / &nbsp; 2 videos</small></article>
+<article><b>Dolby Vision</b><p>Two experimental Profile 5 videos are under device testing. Use the TV’s signal display to check the active format before measuring.</p><small>Profile 5 · Experimental &nbsp; / &nbsp; 2 videos</small></article>
+</div></section>
+<section id="remote"><p class="eyebrow">02 &nbsp; / &nbsp; Local control</p>
+<h2>Run a test from the sofa.</h2>
+<div class="split"><div><p class="lead">Keep the screen clear while you control playback from a phone, Mac, Windows PC or another device with a browser.</p>
+<p>The optional local API reports the clip, playback time and session. A meter application can use those readings to avoid sampling across a transition.</p></div>
+<ol><li>Choose <strong>Start remote</strong> on Apple TV.</li><li>Open the displayed address on the same trusted home network. Enter the six-digit code.</li><li>Select a pattern. Press Stop in the browser or Back on the Apple TV remote to finish.</li></ol></div>
+</section>
+<section id="support"><p class="eyebrow">03 &nbsp; / &nbsp; Support</p><h2>Before you measure</h2>
+<details open><summary>What do I need?</summary><p>The preview targets Apple TV 4K with tvOS 17 or later. For numerical measurements, use a compatible meter on a separate computer. PatchLuma plays video patterns. Your TV settings stay under your control.</p></details>
+<details><summary>How can I check the output format?</summary><p>On Apple TV, enable Match Dynamic Range and Match Frame Rate in Settings → Video and Audio → Match Content. Check the active mode on the TV after playback starts. Output depends on the display, HDMI input, cable and any receiver in the path. Signal labels describe the video file. Actual screen luminance can vary.</p></details>
+<details><summary>Why can’t my browser connect?</summary><p>Keep the app open, allow local network access and use the exact http:// address shown on the TV. Both devices need the same local IPv4 subnet. Guest networks can isolate devices. Restart the remote to get a fresh code. Never forward its port to the internet.</p></details>
+<details><summary>Is PatchLuma available on the App Store?</summary><p>PatchLuma is in development. The App Store release is pending device testing and review. The patterns are intended for diagnostics and do not carry a calibration certification.</p></details>
+<p class="contact">Get help or share feedback<br><a href="mailto:pawelfaronkrakow@gmail.com">pawelfaronkrakow@gmail.com ↗</a></p></section>
+<section id="privacy"><p class="eyebrow">04 &nbsp; / &nbsp; Privacy policy</p><h2>Your measurements stay local.</h2>
+<div class="split"><div><h3>PatchLuma for tvOS</h3><p>The app requires no account and uses no advertising or analytics services. It sends no personal data or measurement results to the developer. Videos are bundled in the app.</p><p>The optional remote uses unencrypted HTTP on your local network. It processes a connection address, temporary code, playback commands and timing in memory. Use it only on a trusted network. Stop the remote or leave the app to end the session.</p></div>
+<div><h3>Website and contact</h3><p>This site uses no analytics scripts or tracking cookies. GitHub Pages hosts the site and may log technical data such as IP addresses under the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p><p>If you email support, your address and message are used to handle your request. For deletion requests or privacy questions, contact <a href="mailto:pawelfaronkrakow@gmail.com">pawelfaronkrakow@gmail.com</a>.</p></div></div>
+</section>
+</main><footer>PatchLuma · An independent project. Apple TV and Dolby Vision are trademarks of their respective owners.</footer>
+<script>
+const range=document.querySelector('#gray');
+function preview(){const n=Math.round(255*range.value/100);document.querySelector('#patch').style.background='rgb('+[n,n,n].join(',')+')';document.querySelector('#level').textContent=range.value+'% gray'}
+range.addEventListener('input',preview);preview()
+</script>
+</body></html>
